@@ -305,7 +305,7 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
 }
 
 /* The nameplate behind your name fades in from the right instead of filling a box. */
-#app-mount [class*='panels_'] [class*='container_'] > [class*='container_'] {
+#app-mount [class*='panels_'] .container_AFi54G {
     opacity: 0.45;
     -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000);
     mask-image: linear-gradient(90deg, transparent 20%, #000);
