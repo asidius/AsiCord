@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.0.1
+ * @version 1.0.2
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -233,14 +233,15 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
     outline-offset: 2px;
     border-radius: var(--radius-md, 12px);
 }
-nav[class*='guilds_'] span:is([class^='item_'], [class*=' item_']) {
+[class*='guilds_'] :is([class^='item_'], [class*=' item_']) {
     height: 6px !important;
     width: 6px !important;
-    border-radius: 50%;
-    background-color: var(--asi-text);
+    border-radius: 50% !important;
+    background-color: var(--asi-text) !important;
 }
-nav[class*='guilds_'] span:is([class^='item_'], [class*=' item_'])[style*='height: 40px'],
-nav[class*='guilds_'] [class*='listItem_']:has([class*='blobContainer_'][class*='selected_']) span:is([class^='item_'], [class*=' item_']) {
+[class*='guilds_'] :is([class^='item_'], [class*=' item_'])[class*='selected_'],
+[class*='guilds_'] :is([class^='item_'], [class*=' item_'])[style*='height: 40px'],
+[class*='guilds_'] [class*='listItem_']:has([class*='blobContainer_'][class*='selected_']) :is([class^='item_'], [class*=' item_']) {
     display: none !important;
 }
 
