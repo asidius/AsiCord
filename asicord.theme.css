@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.1.0
+ * @version 1.2.0
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -199,10 +199,14 @@ body,
 
 /* ------------------------------------------------------------------ the apps' look */
 
-/* A faint light in the top corner, as in Asiwall. */
+/* One continuous canvas with soft light on it: aqua from the top right, violet from below. */
 #app-mount [class^='bg_'],
 #app-mount [class*=' bg_'] {
-    background: radial-gradient(60vw 50vh at 85% -10%, rgb(110 200 204 / 0.055), transparent 70%), var(--asi-bg);
+    background:
+        radial-gradient(55vw 60vh at 88% -8%, rgb(110 200 204 / 0.18), transparent 70%),
+        radial-gradient(50vw 55vh at 30% 112%, rgb(185 163 238 / 0.12), transparent 70%),
+        radial-gradient(35vw 45vh at -5% 0%, rgb(110 200 204 / 0.07), transparent 70%),
+        var(--asi-bg);
 }
 
 /* Small mono labels for the headings in the lists. */
@@ -217,11 +221,11 @@ body,
     color: var(--asi-dim) !important;
 }
 
-/* The open channel or chat: an even slate tint with a thin outline. */
+/* The open channel or chat: a soft aqua pill that fades out. */
 [class*='modeSelected_'] [class*='link_'],
 [class*='interactiveSelected_'] {
-    background: rgb(32 45 47 / 0.6) !important;
-    box-shadow: inset 0 0 0 1px var(--asi-line);
+    background: linear-gradient(100deg, rgb(110 200 204 / 0.2), rgb(110 200 204 / 0.05) 60%, transparent) !important;
+    border-radius: 999px !important;
 }
 [class*='modeSelected_'] [class*='name_'],
 [class*='interactiveSelected_'] [class*='name_'] {
@@ -253,30 +257,54 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
     display: none !important;
 }
 [class*='message_'][class*='mentioned_'] {
-    box-shadow: inset 0 0 0 1px rgb(110 200 204 / 0.14);
+    background: rgb(110 200 204 / 0.09);
 }
 [class*='embedFull_'] {
-    border: 1px solid var(--asi-line) !important;
+    border: none !important;
     background: var(--asi-raised);
 }
 
-/* ------------------------------------------------------------------ flat layout: no floating blocks */
+/* ------------------------------------------------------------------ open layout: no blocks, no lines */
 
-#app-mount :is([class*='guilds_'], [class*='sidebarList_'], [class*='panels_'], [class*='subtitleContainer_'],
-    [class*='chatContent_'], [class*='membersWrap_'], [class*='searchResultsWrap_'], [class*='nowPlayingColumn_'],
-    [class*='peopleColumn_'], [class*='chat_'], [class*='container_']:has(> [class*='membersWrap_']), [class*='content_'] > [class*='container_']) {
+#app-mount :is([class*='guilds_'], [class*='sidebarList_'], [class*='subtitleContainer_'], [class*='chatContent_'],
+    [class*='membersWrap_'], [class*='searchResultsWrap_'], [class*='nowPlayingColumn_'], [class*='peopleColumn_'],
+    [class*='chat_'], [class*='container_']:has(> [class*='membersWrap_']), [class*='content_'] > [class*='container_']) {
+    background-color: transparent !important;
+    border: none !important;
     border-radius: 0 !important;
 }
-#app-mount nav[class*='guilds_'],
+
+/* The channel list is told apart by a wash of light that fades into the chat. */
 #app-mount [class*='sidebarList_'] {
-    border-right: 1px solid var(--asi-line) !important;
+    background-image: linear-gradient(90deg, transparent, rgb(205 225 228 / 0.035) 35%, transparent);
 }
-#app-mount [class*='subtitleContainer_'] {
-    border-bottom: 1px solid var(--asi-line) !important;
-}
+
+/* The user panel and message box float as soft capsules. */
 #app-mount [class*='panels_'] {
-    border-top: 1px solid var(--asi-line) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    background: rgb(205 225 228 / 0.05) !important;
+    width: calc(100% - 12px) !important;
+    left: 6px !important;
+    bottom: 6px !important;
 }
-#app-mount :is([class*='membersWrap_'] > [class*='members_'], [class*='searchResultsWrap_'], [class*='nowPlayingColumn_']) {
-    border-left: 1px solid var(--asi-line) !important;
+#app-mount [class*='channelTextArea_'] [class*='scrollableContainer_'] {
+    border: none !important;
+    border-radius: 24px !important;
+    background: rgb(205 225 228 / 0.055) !important;
+    transition: box-shadow 0.25s, background 0.25s;
+}
+#app-mount [class*='channelTextArea_']:focus-within [class*='scrollableContainer_'] {
+    background: rgb(205 225 228 / 0.075) !important;
+    box-shadow: 0 8px 32px -8px rgb(110 200 204 / 0.35);
+}
+
+/* Discord's own dividers in headers and between days. */
+#app-mount [class*='subtitleContainer_'] *,
+#app-mount [class*='sidebarList_'] header {
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+}
+#app-mount [class*='divider_']:not([class*='isUnread_']) {
+    border-color: transparent !important;
 }
