@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.0.2
+ * @version 1.1.0
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -109,8 +109,9 @@ body {
     --font: 'Inter';
     --code-font: 'JetBrains Mono';
 
-    --gap: 10px; /* space between panels */
-    --border-thickness: 1px;
+    --gap: 0px; /* panels sit edge to edge */
+    --border-thickness: 0px; /* one thin divider is drawn below instead */
+    --custom-guild-list-padding: 8px; /* narrower server list */
     --divider-thickness: 2px; /* the "new messages" line */
 
     --top-bar-height: 36px;
@@ -257,4 +258,25 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
 [class*='embedFull_'] {
     border: 1px solid var(--asi-line) !important;
     background: var(--asi-raised);
+}
+
+/* ------------------------------------------------------------------ flat layout: no floating blocks */
+
+#app-mount :is([class*='guilds_'], [class*='sidebarList_'], [class*='panels_'], [class*='subtitleContainer_'],
+    [class*='chatContent_'], [class*='membersWrap_'], [class*='searchResultsWrap_'], [class*='nowPlayingColumn_'],
+    [class*='peopleColumn_'], [class*='chat_'], [class*='container_']:has(> [class*='membersWrap_']), [class*='content_'] > [class*='container_']) {
+    border-radius: 0 !important;
+}
+#app-mount nav[class*='guilds_'],
+#app-mount [class*='sidebarList_'] {
+    border-right: 1px solid var(--asi-line) !important;
+}
+#app-mount [class*='subtitleContainer_'] {
+    border-bottom: 1px solid var(--asi-line) !important;
+}
+#app-mount [class*='panels_'] {
+    border-top: 1px solid var(--asi-line) !important;
+}
+#app-mount :is([class*='membersWrap_'] > [class*='members_'], [class*='searchResultsWrap_'], [class*='nowPlayingColumn_']) {
+    border-left: 1px solid var(--asi-line) !important;
 }
