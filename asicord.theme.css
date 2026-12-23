@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.2.1
+ * @version 1.3.0
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -198,14 +198,10 @@ body,
 
 /* ------------------------------------------------------------------ the apps' look */
 
-/* One continuous canvas with soft light on it: aqua from the top right, violet from below. */
+/* Chat and members sit flat on one colour. */
 #app-mount [class^='bg_'],
 #app-mount [class*=' bg_'] {
-    background:
-        radial-gradient(55vw 60vh at 88% -8%, rgb(110 200 204 / 0.18), transparent 70%),
-        radial-gradient(50vw 55vh at 30% 112%, rgb(185 163 238 / 0.12), transparent 70%),
-        radial-gradient(35vw 45vh at -5% 0%, rgb(110 200 204 / 0.07), transparent 70%),
-        var(--asi-bg);
+    background: var(--asi-bg);
 }
 
 /* Small mono labels for the headings in the lists. */
@@ -220,11 +216,11 @@ body,
     color: var(--asi-dim) !important;
 }
 
-/* The open channel or chat: a soft aqua pill that fades out. */
+/* The open channel or chat: an even tint. */
 [class*='modeSelected_'] [class*='link_'],
 [class*='interactiveSelected_'] {
-    background: linear-gradient(100deg, rgb(110 200 204 / 0.2), rgb(110 200 204 / 0.05) 60%, transparent) !important;
-    border-radius: 999px !important;
+    background: rgb(205 225 228 / 0.08) !important;
+    border-radius: 8px !important;
 }
 [class*='modeSelected_'] [class*='name_'],
 [class*='interactiveSelected_'] [class*='name_'] {
@@ -273,20 +269,20 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
     border-radius: 0 !important;
 }
 
-/* The channel list is told apart by a wash of light that fades into the chat. */
-#app-mount [class*='sidebarList_'] {
-    background-image: linear-gradient(90deg, transparent, rgb(205 225 228 / 0.035) 35%, transparent);
+/* Servers, channels, voice and your panel share one block, as in Asiwall and AsiMusic. */
+#app-mount [class*='sidebar_']:has([class*='panels_']) {
+    margin: 0 4px 8px 8px !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    background: var(--asi-raised);
 }
-
-/* The user panel and message box float as soft capsules. */
 #app-mount [class*='panels_'] {
     border: none !important;
-    border-radius: 18px !important;
-    background: rgb(205 225 228 / 0.05) !important;
-    width: calc(100% - 12px) !important;
-    left: 6px !important;
-    bottom: 6px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
 }
+
+/* The message box is a soft capsule. */
 #app-mount [class*='channelTextArea_'] {
     border: none !important;
     border-radius: 26px !important;
