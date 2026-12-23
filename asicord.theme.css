@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.2.0
+ * @version 1.2.1
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -111,7 +111,6 @@ body {
 
     --gap: 0px; /* panels sit edge to edge */
     --border-thickness: 0px; /* one thin divider is drawn below instead */
-    --custom-guild-list-padding: 8px; /* narrower server list */
     --divider-thickness: 2px; /* the "new messages" line */
 
     --top-bar-height: 36px;
@@ -235,7 +234,7 @@ body,
 /* The open server: a ring around its icon. The bar at the side becomes a dot, for unread ones only. */
 nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
     outline: 2px solid var(--asi-accent);
-    outline-offset: 2px;
+    outline-offset: 1px;
     border-radius: var(--radius-md, 12px);
 }
 [class*='guilds_'] :is([class^='item_'], [class*=' item_']) {
@@ -288,15 +287,28 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
     left: 6px !important;
     bottom: 6px !important;
 }
-#app-mount [class*='channelTextArea_'] [class*='scrollableContainer_'] {
+#app-mount [class*='channelTextArea_'] {
     border: none !important;
-    border-radius: 24px !important;
+    border-radius: 26px !important;
     background: rgb(205 225 228 / 0.055) !important;
     transition: box-shadow 0.25s, background 0.25s;
 }
-#app-mount [class*='channelTextArea_']:focus-within [class*='scrollableContainer_'] {
+#app-mount [class*='channelTextArea_'] [class*='scrollableContainer_'] {
+    border: none !important;
+    border-radius: 26px !important;
+    background: transparent !important;
+    min-height: 52px;
+}
+#app-mount [class*='channelTextArea_']:focus-within {
     background: rgb(205 225 228 / 0.075) !important;
     box-shadow: 0 8px 32px -8px rgb(110 200 204 / 0.35);
+}
+
+/* The nameplate behind your name fades in from the right instead of filling a box. */
+#app-mount [class*='panels_'] [class*='container_'] > [class*='container_'] {
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000);
+    mask-image: linear-gradient(90deg, transparent 20%, #000);
 }
 
 /* Discord's own dividers in headers and between days. */
@@ -307,4 +319,19 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
 }
 #app-mount [class*='divider_']:not([class*='isUnread_']) {
     border-color: transparent !important;
+}
+
+/* Discord's own frame lines around the server and channel lists. */
+body,
+#app-mount .theme-dark:not(.custom-user-profile-theme),
+.theme-dark:not(.custom-user-profile-theme) {
+    --app-frame-border: transparent;
+    --app-border-frame: transparent;
+    --border-subtle: transparent;
+}
+#app-mount :is([class*='sidebar_'], [class*='sidebarList_'], [class*='guilds_']),
+#app-mount :is([class*='sidebar_'], [class*='sidebarList_'])::before,
+#app-mount :is([class*='sidebar_'], [class*='sidebarList_'])::after {
+    border-color: transparent !important;
+    box-shadow: none !important;
 }
