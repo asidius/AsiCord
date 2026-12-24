@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.4.1
+ * @version 1.4.2
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -298,6 +298,12 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
 #app-mount [class*='channelTextArea_']:focus-within {
     background: #131c1d !important;
     box-shadow: 0 8px 32px -8px rgb(110 200 204 / 0.35);
+}
+
+/* Line the bottom of the message box up with the bottom of your panel. */
+#app-mount form [class*='channelTextArea_']:not([class*='messageListItem_'] *) {
+    position: relative;
+    top: -10px;
 }
 
 /* The nameplate behind your name: square corners, fading in from above so it flows into the block. */
