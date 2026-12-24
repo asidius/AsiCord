@@ -1,0 +1,510 @@
+/**
+ * @name AsiCord Vinyl
+ * @description Worn record sleeve: black, grooves and aged cream.
+ * @author asidius
+ * @version 1.4.3
+ * @website https://github.com/asidius/asicord
+ * @source https://github.com/asidius/asicord/blob/main/asicord-vinyl.theme.css
+*/
+
+/* Layout and upkeep come from midnight by refact0r (MIT). Discord renames its parts every few
+   weeks; loading midnight from its own address means those fixes arrive without a new AsiCord. */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap');
+
+/* ------------------------------------------------------------------ the colours */
+
+:root {
+    --asi-bg: #060606; /* behind the panels */
+    --asi-panel: #0b0b0b; /* server list, channels, chat, members */
+    --asi-raised: #121211; /* menus, inputs, code, cards */
+    --asi-raised-2: #191917; /* quiet buttons */
+    --asi-hover: #23221f;
+    --asi-slate: #2c2a26; /* main buttons and selected things */
+    --asi-slate-hi: #3a3732;
+    --asi-slate-line: #625a4d;
+    --asi-text: #e0d8cd;
+    --asi-soft: #cbc1b7; /* messages */
+    --asi-dim: #9a948a;
+    --asi-faint: #878279;
+    --asi-accent: #d3cabf; /* only for what is on, active or a link */
+    --asi-accent-hi: #e4ddd2;
+    --asi-good: #a9bd8e;
+    --asi-warn: #d0ab70;
+    --asi-danger: #cf6a5f;
+    --asi-purple: #b3a3b8;
+    --asi-line: rgb(211 202 191 / 0.1);
+    --asi-line-2: rgb(211 202 191 / 0.06);
+
+    /* midnight's names for them */
+    --colors: on;
+    --text-0: var(--asi-bg);
+    --text-1: var(--asi-text);
+    --text-2: var(--asi-text);
+    --text-3: var(--asi-soft);
+    --text-4: var(--asi-dim);
+    --text-5: var(--asi-faint);
+
+    --bg-1: var(--asi-hover);
+    --bg-2: var(--asi-raised-2);
+    --bg-3: var(--asi-raised);
+    --bg-4: var(--asi-panel);
+    --hover: rgb(211 202 191 / 0.045);
+    --active: rgb(211 202 191 / 0.09);
+    --active-2: rgb(211 202 191 / 0.13);
+    --message-hover: rgb(211 202 191 / 0.025);
+
+    --accent-1: var(--asi-accent);
+    --accent-2: var(--asi-accent);
+    --accent-3: var(--asi-slate);
+    --accent-4: var(--asi-slate-hi);
+    --accent-5: var(--asi-hover);
+    --accent-new: var(--asi-danger);
+    --mention: rgb(211 202 191 / 0.09);
+    --mention-hover: rgb(211 202 191 / 0.12);
+    --reply: rgb(211 202 191 / 0.06);
+    --reply-hover: rgb(211 202 191 / 0.08);
+
+    --online: var(--asi-good);
+    --idle: var(--asi-warn);
+    --dnd: var(--asi-danger);
+    --streaming: var(--asi-purple);
+    --offline: var(--asi-faint);
+
+    --border-light: var(--asi-line-2);
+    --border: var(--asi-line);
+    --border-hover: var(--asi-line);
+    --button-border: var(--asi-line);
+
+    --red-1: #ff97a0;
+    --red-2: var(--asi-danger);
+    --red-3: #ef6b77;
+    --red-4: #d95c68;
+    --red-5: #bd4e59;
+    --green-1: #a3e3b2;
+    --green-2: var(--asi-good);
+    --green-3: #78c68b;
+    --green-4: #63ad76;
+    --green-5: #519363;
+    --blue-1: var(--asi-accent-hi);
+    --blue-2: var(--asi-accent);
+    --blue-3: #b9b0a4;
+    --blue-4: #9a948a;
+    --blue-5: #878279;
+    --yellow-1: #f4d09a;
+    --yellow-2: var(--asi-warn);
+    --yellow-3: #dcae67;
+    --yellow-4: #c39855;
+    --yellow-5: #a78146;
+    --purple-1: #cabaf3;
+    --purple-2: var(--asi-purple);
+    --purple-3: #a48ddd;
+    --purple-4: #8d77c4;
+    --purple-5: #7763a8;
+}
+
+/* ------------------------------------------------------------------ options */
+
+body {
+    --font: 'Inter';
+    --code-font: 'JetBrains Mono';
+
+    --gap: 0px; /* panels sit edge to edge */
+    --border-thickness: 0px; /* one thin divider is drawn below instead */
+    --divider-thickness: 2px; /* the "new messages" line */
+
+    --top-bar-height: 36px;
+    --top-bar-button-position: off; /* Discord's own top bar and window buttons */
+    --custom-window-controls: off;
+    --custom-dms-icon: off;
+    --small-user-panel: off;
+    --custom-chatbar: off;
+}
+
+/* ------------------------------------------------------------------ slate buttons, aqua for "on" */
+
+body,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+    --app-frame-background: var(--asi-bg);
+
+    --control-primary-border-default: var(--asi-slate-line);
+    --control-primary-border-hover: var(--asi-slate-line);
+    --control-primary-border-active: var(--asi-slate-line);
+    --control-primary-text-default: var(--asi-text);
+    --control-primary-text-hover: var(--asi-text);
+    --control-primary-text-active: var(--asi-text);
+    --control-primary-icon-default: var(--asi-text);
+    --control-primary-icon-hover: var(--asi-text);
+    --control-primary-icon-active: var(--asi-text);
+
+    /* joining a call */
+    --control-connect-background-default: rgb(142 217 160 / 0.14);
+    --control-connect-background-hover: rgb(142 217 160 / 0.22);
+    --control-connect-background-active: rgb(142 217 160 / 0.1);
+    --control-connect-border-default: rgb(142 217 160 / 0.35);
+    --control-connect-border-hover: rgb(142 217 160 / 0.35);
+    --control-connect-border-active: rgb(142 217 160 / 0.35);
+    --control-connect-text-default: var(--asi-good);
+    --control-connect-text-hover: var(--asi-good);
+    --control-connect-text-active: var(--asi-good);
+    --control-connect-icon-default: var(--asi-good);
+    --control-connect-icon-hover: var(--asi-good);
+    --control-connect-icon-active: var(--asi-good);
+
+    /* deleting, leaving, banning */
+    --control-critical-primary-background-default: rgb(255 125 136 / 0.14);
+    --control-critical-primary-background-hover: rgb(255 125 136 / 0.22);
+    --control-critical-primary-background-active: rgb(255 125 136 / 0.1);
+    --control-critical-primary-border-default: rgb(255 125 136 / 0.35);
+    --control-critical-primary-border-hover: rgb(255 125 136 / 0.35);
+    --control-critical-primary-border-active: rgb(255 125 136 / 0.35);
+    --control-critical-primary-text-default: var(--asi-danger);
+    --control-critical-primary-text-hover: var(--asi-danger);
+    --control-critical-primary-text-active: var(--asi-danger);
+    --control-critical-primary-icon-default: var(--asi-danger);
+    --control-critical-primary-icon-hover: var(--asi-danger);
+    --control-critical-primary-icon-active: var(--asi-danger);
+
+    --checkbox-background-selected-hover: var(--asi-accent-hi);
+    --radio-background-selected-hover: var(--asi-accent-hi);
+}
+
+/* The parts below are found by the readable half of their name, so they outlive Discord's renames. */
+
+[class*='switchIndicator_'][style*='rgb(88, 101, 242)'],
+[class*='switchIndicator_'][style*='rgb(68, 82, 187)'] {
+    background-color: var(--asi-accent) !important;
+}
+
+/* "128 new messages" */
+[class*='newMessagesBar_'] {
+    border: 1px solid var(--asi-slate-line);
+}
+[class*='newMessagesBar_'] [class*='barButton'] {
+    color: var(--asi-text);
+}
+
+#app-mount [class*='addFriend_'],
+#app-mount [class*='addFriend_']:hover,
+#app-mount [class*='addFriend_'][aria-selected='true'] {
+    color: var(--asi-text);
+}
+
+:root::selection {
+    background: rgb(211 202 191 / 0.3);
+    color: var(--asi-text);
+}
+
+/* ------------------------------------------------------------------ the apps' look */
+
+/* Chat and members sit flat on one colour. */
+#app-mount [class^='bg_'],
+#app-mount [class*=' bg_'] {
+    background: var(--asi-bg);
+}
+
+/* Small mono labels for the headings in the lists. */
+[class*='containerDefault_'] [class*='mainContent_'] [class*='name_'],
+[class*='membersGroup_'],
+[class*='privateChannelsHeaderContainer_'] [class*='headerText_'] {
+    font-family: var(--font-code) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--asi-dim) !important;
+}
+
+/* The open channel or chat: an even tint. */
+[class*='modeSelected_'] [class*='link_'],
+[class*='interactiveSelected_'] {
+    background: rgb(211 202 191 / 0.08) !important;
+    border-radius: 8px !important;
+}
+[class*='modeSelected_'] [class*='name_'],
+[class*='interactiveSelected_'] [class*='name_'] {
+    color: var(--asi-text) !important;
+}
+
+/* The open server: a ring around its icon. The bar at the side becomes a dot, for unread ones only. */
+nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
+    outline: 2px solid var(--asi-accent);
+    outline-offset: 1px;
+    border-radius: var(--radius-md, 12px);
+}
+[class*='guilds_'] :is([class^='item_'], [class*=' item_']) {
+    height: 6px !important;
+    width: 6px !important;
+    border-radius: 50% !important;
+    background-color: var(--asi-text) !important;
+}
+[class*='guilds_'] :is([class^='item_'], [class*=' item_'])[class*='selected_'],
+[class*='guilds_'] :is([class^='item_'], [class*=' item_'])[style*='height: 40px'],
+[class*='guilds_'] [class*='listItem_']:has([class*='blobContainer_'][class*='selected_']) :is([class^='item_'], [class*=' item_']) {
+    display: none !important;
+}
+
+/* Mentions, replies and link previews: an even tint, no thick coloured edge. */
+[class*='message_'][class*='mentioned_']::before,
+[class*='message_'][class*='replying_']::before,
+[class*='message_'][class*='ephemeral_']::before {
+    display: none !important;
+}
+[class*='message_'][class*='mentioned_'] {
+    background: rgb(211 202 191 / 0.09);
+}
+[class*='embedFull_'] {
+    border: none !important;
+    background: var(--asi-raised);
+}
+
+/* ------------------------------------------------------------------ open layout: no blocks, no lines */
+
+#app-mount :is([class*='guilds_'], [class*='sidebarList_'], [class*='subtitleContainer_'], [class*='chatContent_'],
+    [class*='membersWrap_'], [class*='searchResultsWrap_'], [class*='nowPlayingColumn_'], [class*='peopleColumn_'],
+    [class*='chat_'], [class*='container_']:has(> [class*='membersWrap_'])) {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* Servers, channels, voice and your panel share one block, as in Asiwall and AsiMusic. */
+#app-mount [class*='sidebar_']:has([class*='panels_']) {
+    margin: 0 4px 8px 8px !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    background: var(--asi-raised);
+}
+#app-mount [class*='panels_'] {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+/* The message box is a soft capsule. */
+#app-mount [class*='channelTextArea_'] {
+    border: none !important;
+    border-radius: 26px !important;
+    background: #191917 !important; /* solid: messages scroll behind it */
+    transition: box-shadow 0.25s, background 0.25s;
+}
+#app-mount [class*='channelTextArea_'] [class*='scrollableContainer_'] {
+    border: none !important;
+    border-radius: 26px !important;
+    background: transparent !important;
+    min-height: 52px;
+}
+#app-mount [class*='channelTextArea_']:focus-within {
+    background: #131c1d !important;
+    box-shadow: 0 8px 32px -8px rgb(211 202 191 / 0.35);
+}
+
+/* Line the bottom of the message box up with the bottom of your panel. */
+#app-mount form [class*='channelTextArea_']:not([class*='messageListItem_'] *) {
+    position: relative;
+    top: -10px;
+}
+
+/* The nameplate behind your name: square corners, fading in from above so it flows into the block. */
+#app-mount [class*='panels_'] :is(.container_g6VwXp, .container_AFi54G, .container_AFi54G *) {
+    border-radius: 0 !important;
+}
+#app-mount [class*='panels_'] .container_AFi54G {
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 75%);
+    mask-image: linear-gradient(180deg, transparent, #000 75%);
+}
+
+/* Discord's own dividers in headers and between days. */
+#app-mount [class*='subtitleContainer_'] *,
+#app-mount [class*='sidebarList_'] header {
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+}
+#app-mount [class*='divider_']:not([class*='isUnread_']) {
+    border-color: transparent !important;
+}
+
+/* Discord's own frame lines around the server and channel lists. */
+body,
+#app-mount .theme-dark:not(.custom-user-profile-theme),
+.theme-dark:not(.custom-user-profile-theme) {
+    --app-frame-border: transparent;
+    --app-border-frame: transparent;
+    --border-subtle: transparent;
+}
+#app-mount :is([class*='sidebar_'], [class*='sidebarList_'], [class*='guilds_']),
+#app-mount :is([class*='sidebar_'], [class*='sidebarList_'])::before,
+#app-mount :is([class*='sidebar_'], [class*='sidebarList_'])::after {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ------------------------------------------------------------------ type, as in the apps */
+
+/* Discord has several font settings of its own for titles and names; point them all at Inter. */
+:root,
+body,
+.theme-dark {
+    --font-primary: 'Inter', sans-serif !important;
+    --font-display: 'Inter', sans-serif !important;
+    --font-headline: 'Inter', sans-serif !important;
+    --font-clan-body: 'Inter', sans-serif !important;
+    --font-code: 'JetBrains Mono', monospace !important;
+}
+body,
+button,
+input,
+textarea,
+[class*='slateTextArea_'] {
+    font-family: 'Inter', sans-serif !important;
+}
+code,
+pre {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Heavy titles, bold names, medium lists. */
+#app-mount :is(h1, h2, h3, [class*='title_'] h1, [class*='header_'] h2) {
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
+}
+#app-mount [class*='username_'] {
+    font-weight: 700 !important;
+}
+#app-mount [class*='sidebarList_'] [class*='name_'] {
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ Asiwall's parts */
+
+/* The sidebar card: clearly lighter than the window, with a faint outline and large round corners. */
+#app-mount [class*='sidebar_']:has([class*='panels_']) {
+    background:
+        radial-gradient(120% 45% at 0% 0%, rgb(211 202 191 / 0.13), transparent 70%),
+        radial-gradient(130% 40% at 100% 100%, rgb(63 143 150 / 0.12), transparent 70%),
+        linear-gradient(180deg, #111b1c, #090f10 55%, #0d1617);
+    box-shadow: inset 0 0 0 1px var(--asi-line);
+}
+
+/* Voice and your panel form the status card, like "Protected". */
+#app-mount [class*='panels_'] {
+    width: calc(100% - 16px) !important;
+    left: 8px !important;
+    bottom: 8px !important;
+    overflow: hidden;
+    border: 1px solid var(--asi-slate-line) !important;
+    border-radius: 14px !important;
+    background: rgb(211 202 191 / 0.055) !important;
+}
+
+/* Open channel: raised tint and an aqua dot, like the open page. */
+#app-mount [class*='modeSelected_'] [class*='link_'] {
+    position: relative;
+    background: var(--asi-slate) !important;
+    border-radius: 10px !important;
+}
+#app-mount [class*='modeSelected_'] [class*='link_']::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--asi-accent);
+    box-shadow: 0 0 0 4px rgb(211 202 191 / 0.18);
+}
+#app-mount [class*='modeSelected_'] [class*='link_']:hover::after {
+    display: none; /* make room for the invite and settings buttons */
+}
+
+/* Brighter, heavier text. */
+#app-mount [class*='sidebarList_'] [class*='link_'] [class*='name_'] {
+    color: var(--asi-soft);
+    font-weight: 600;
+}
+#app-mount [class*='sidebarList_'] header h1,
+#app-mount [class*='sidebarList_'] header h2 {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+}
+#app-mount [class*='subtitleContainer_'] h1,
+#app-mount [class*='subtitleContainer_'] h2 {
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.02em;
+}
+
+/* Tooltips stay solid. */
+#app-mount [class*='tooltip_'] {
+    background-color: var(--asi-raised-2) !important;
+}
+
+/* ------------------------------------------------------------------ worn record sleeve */
+
+/* Switches that are on: worn grey, so the white knob still shows. */
+[class*='switchIndicator_'][style*='rgb(88, 101, 242)'],
+[class*='switchIndicator_'][style*='rgb(68, 82, 187)'] { background-color: #878279 !important; }
+
+/* Paper grain over the whole sleeve. Clicks go straight through it. */
+#app-mount::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .83 0 0 0 0 .79 0 0 0 0 .75 0 0 0 .55 -.22'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.13;
+}
+
+/* The cover art sits behind the chat, dimmed so messages stay readable. */
+#app-mount [class*='chatContent_'] {
+    background-image: linear-gradient(rgb(8 8 8 / 0.8), rgb(8 8 8 / 0.8)),
+        url('https://raw.githubusercontent.com/asidius/asicord/main/vinyl-cover.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+/* The sidebar is the sleeve's back: record grooves and a cream pressed edge. */
+#app-mount [class*='sidebar_']:has([class*='panels_']) {
+    border-radius: 6px !important;
+    background: repeating-radial-gradient(circle at 50% 108%, transparent 0 4px, rgb(211 202 191 / 0.028) 4px 5px),
+        #121211 !important;
+    box-shadow: inset 0 0 0 1px rgb(211 202 191 / 0.28), inset 0 0 0 4px #121211, inset 0 0 0 5px rgb(211 202 191 / 0.12);
+}
+
+/* Label lettering, like the advisory sticker. */
+#app-mount [class*='subtitleContainer_'] :is(h1, h2),
+#app-mount [class*='subtitleContainer_'],
+#app-mount [class*='sidebarList_'] header,
+#app-mount [class*='sidebarList_'] :is([class*='containerDefault_'] [class*='mainContent_'] [class*='name_']),
+#app-mount [class*='membersGroup_'] {
+    font-family: 'Oswald', 'Arial Narrow', sans-serif !important;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* The open channel is a printed sticker: cream with black ink. */
+#app-mount [class*='modeSelected_'] [class*='link_'] {
+    background: #d3cabf !important;
+    border-radius: 3px !important;
+    box-shadow: inset 0 0 0 1px #d3cabf, inset 0 0 0 3px #d3cabf, inset 0 0 0 4px rgb(11 11 11 / 0.55) !important;
+}
+#app-mount [class*='modeSelected_'] [class*='link_'] :is([class*='name_'], [class*='icon_'], svg) { color: #0b0b0b !important; }
+#app-mount [class*='modeSelected_'] [class*='link_']::after,
+#app-mount [class*='modeSelected_'] [class*='link_']::before { background: #0b0b0b !important; }
+
+#app-mount [class*='channelTextArea_']:not([class*='messageListItem_'] *) {
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgb(211 202 191 / 0.3) !important;
+}
+
+/* Servers are records: round, with a cream ring on the open one. */
+nav[class*='guilds_'] [class*='blobContainer_'] [class*='wrapper_'],
+nav[class*='guilds_'] [class*='blobContainer_'] foreignObject { border-radius: 50% !important; }
+nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] { border-radius: 50%; outline: 2px solid #d3cabf; }
+
+/* Avatars and pictures keep their colours; only the frame ages. */
+#app-mount :is([class*='embedFull_'], pre code) { border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(211 202 191 / 0.18); }
