@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.4.0
+ * @version 1.4.1
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -286,7 +286,7 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
 #app-mount [class*='channelTextArea_'] {
     border: none !important;
     border-radius: 26px !important;
-    background: rgb(205 225 228 / 0.055) !important;
+    background: #0f1617 !important; /* solid: messages scroll behind it */
     transition: box-shadow 0.25s, background 0.25s;
 }
 #app-mount [class*='channelTextArea_'] [class*='scrollableContainer_'] {
@@ -296,7 +296,7 @@ nav[class*='guilds_'] [class*='blobContainer_'][class*='selected_'] {
     min-height: 52px;
 }
 #app-mount [class*='channelTextArea_']:focus-within {
-    background: rgb(205 225 228 / 0.075) !important;
+    background: #131c1d !important;
     box-shadow: 0 8px 32px -8px rgb(110 200 204 / 0.35);
 }
 
@@ -373,9 +373,9 @@ pre {
 
 /* ------------------------------------------------------------------ Asiwall's parts */
 
-/* The sidebar card: panel colour, a faint outline and large round corners. */
+/* The sidebar card: clearly lighter than the window, with a faint outline and large round corners. */
 #app-mount [class*='sidebar_']:has([class*='panels_']) {
-    background: var(--asi-panel);
+    background: #0f1718;
     box-shadow: inset 0 0 0 1px var(--asi-line);
 }
 
@@ -387,13 +387,13 @@ pre {
     overflow: hidden;
     border: 1px solid var(--asi-slate-line) !important;
     border-radius: 14px !important;
-    background: var(--asi-raised) !important;
+    background: #172122 !important;
 }
 
 /* Open channel: raised tint and an aqua dot, like the open page. */
 #app-mount [class*='modeSelected_'] [class*='link_'] {
     position: relative;
-    background: var(--asi-raised-2) !important;
+    background: var(--asi-slate) !important;
     border-radius: 10px !important;
 }
 #app-mount [class*='modeSelected_'] [class*='link_']::after {
