@@ -2,7 +2,7 @@
  * @name AsiCord
  * @description Near-black and slate with one aqua accent, to match Asiwall, AsiMusic and Hyprsidius.
  * @author asidius
- * @version 1.4.2
+ * @version 1.4.3
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord.theme.css
 */
@@ -381,7 +381,10 @@ pre {
 
 /* The sidebar card: clearly lighter than the window, with a faint outline and large round corners. */
 #app-mount [class*='sidebar_']:has([class*='panels_']) {
-    background: #0f1718;
+    background:
+        radial-gradient(120% 45% at 0% 0%, rgb(110 200 204 / 0.13), transparent 70%),
+        radial-gradient(130% 40% at 100% 100%, rgb(63 143 150 / 0.12), transparent 70%),
+        linear-gradient(180deg, #111b1c, #090f10 55%, #0d1617);
     box-shadow: inset 0 0 0 1px var(--asi-line);
 }
 
@@ -393,7 +396,7 @@ pre {
     overflow: hidden;
     border: 1px solid var(--asi-slate-line) !important;
     border-radius: 14px !important;
-    background: #172122 !important;
+    background: rgb(205 225 228 / 0.055) !important;
 }
 
 /* Open channel: raised tint and an aqua dot, like the open page. */
