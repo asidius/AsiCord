@@ -461,7 +461,7 @@ pre {
 
 /* The cover art sits behind the chat, dimmed so messages stay readable. */
 #app-mount [class*='chatContent_'] {
-    background-image: linear-gradient(rgb(8 8 8 / 0.8), rgb(8 8 8 / 0.8)),
+    background-image: linear-gradient(rgb(8 8 8 / 0.93), rgb(8 8 8 / 0.93)),
         url('https://raw.githubusercontent.com/asidius/asicord/main/vinyl-cover.jpg') !important;
     background-size: cover !important;
     background-position: center !important;
@@ -486,15 +486,13 @@ pre {
     letter-spacing: 0.1em;
 }
 
-/* The open channel is a printed sticker: cream with black ink. */
+/* The open channel: a light tint, a cream outline and bright lettering. */
 #app-mount [class*='modeSelected_'] [class*='link_'] {
-    background: #d3cabf !important;
-    border-radius: 3px !important;
-    box-shadow: inset 0 0 0 1px #d3cabf, inset 0 0 0 3px #d3cabf, inset 0 0 0 4px rgb(11 11 11 / 0.55) !important;
+    background: rgb(211 202 191 / 0.14) !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 0 1px rgb(211 202 191 / 0.6) !important;
 }
-#app-mount [class*='modeSelected_'] [class*='link_'] :is([class*='name_'], [class*='icon_'], svg) { color: #0b0b0b !important; }
-#app-mount [class*='modeSelected_'] [class*='link_']::after,
-#app-mount [class*='modeSelected_'] [class*='link_']::before { background: #0b0b0b !important; }
+#app-mount [class*='modeSelected_'] :is([class*='name_'], [class*='icon_'], svg) { color: #f2ece2 !important; }
 
 #app-mount [class*='channelTextArea_']:not([class*='messageListItem_'] *) {
     border-radius: 6px !important;
