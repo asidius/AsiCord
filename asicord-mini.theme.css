@@ -2,7 +2,7 @@
  * @name AsiCord Mini
  * @description The cute one: MiniNord's near-black and Nord blue, pixel dots, corner ticks and Mini herself.
  * @author asidius
- * @version 1.0.0
+ * @version 1.1.0
  * @website https://github.com/asidius/asicord
  * @source https://github.com/asidius/asicord/blob/main/asicord-mini.theme.css
 */
@@ -518,7 +518,8 @@ pre {
         max-height: calc(100% - 240px);
     }
     #app-mount [class*='membersWrap_']::before {
-        content: 'Be nice in chat, okay?';
+        content: "Be nice in chat, okay?";
+        animation: mini-says 240s linear infinite; /* a new line about every 20 seconds */
         position: absolute;
         left: 10px;
         right: 10px;
@@ -542,3 +543,5 @@ pre {
         pointer-events: none;
     }
 }
+
+@keyframes mini-says { 0.000% { content: "Be nice in chat, okay?"; } 8.333% { content: "Drink some water, please."; } 16.667% { content: "I saw that. Hehe."; } 25.000% { content: "Posting memes again?"; } 33.333% { content: "Don't @everyone. Please."; } 41.667% { content: "Stretch those paws."; } 50.000% { content: "That message... you sure?"; } 58.333% { content: "Snack break soon?"; } 66.667% { content: "Your squad is proud of you."; } 75.000% { content: "I'm watching. Cutely."; } 83.333% { content: "Past your bedtime, maybe?"; } 91.667% { content: "Make the chat cosy."; } 100% { content: "Be nice in chat, okay?"; } }
