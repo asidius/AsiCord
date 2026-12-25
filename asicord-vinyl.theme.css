@@ -461,7 +461,9 @@ pre {
 
 /* The cover art sits behind the chat, dimmed so messages stay readable. */
 #app-mount [class*='chatContent_'] {
-    background-image: linear-gradient(rgb(8 8 8 / 0.93), rgb(8 8 8 / 0.93)),
+    /* The ring wear is drawn on the same canvas as the art, so it always follows the record. */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201920%201080%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23d3cabf%27%3E%3Ccircle%20cx%3D%27960%27%20cy%3D%27545%27%20r%3D%27530%27%20stroke-width%3D%2730%27%20stroke-opacity%3D%27.018%27%2F%3E%3Ccircle%20cx%3D%27960%27%20cy%3D%27545%27%20r%3D%27530%27%20stroke-width%3D%2714%27%20stroke-opacity%3D%27.028%27%2F%3E%3Ccircle%20cx%3D%27960%27%20cy%3D%27545%27%20r%3D%27530%27%20stroke-width%3D%274%27%20stroke-opacity%3D%27.04%27%20stroke-dasharray%3D%27420%2060%20190%2025%20610%2090%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+        linear-gradient(rgb(8 8 8 / 0.93), rgb(8 8 8 / 0.93)),
         url('https://raw.githubusercontent.com/asidius/asicord/main/vinyl-cover.jpg') !important;
     background-size: cover !important;
     background-position: center !important;
