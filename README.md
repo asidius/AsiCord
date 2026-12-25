@@ -18,6 +18,20 @@ https://raw.githubusercontent.com/asidius/asicord/main/asicord.theme.css
 
 Discord must be in dark mode.
 
+## AsiCord Mini
+
+The cute one, after [MiniNord](https://github.com/asidius/MiniNord): near-black and Nord blue, pixel dots, corner ticks, Mini as the home button and under the member list.
+
+![AsiCord Mini](preview/mini.png)
+
+*A test page, not Discord itself.*
+
+```
+https://raw.githubusercontent.com/asidius/asicord/main/asicord-mini.theme.css
+```
+
+Turn the other AsiCord themes off first.
+
 ## Change it
 
 The colours are at the top of `asicord.theme.css`, under *the colours*. Sizes and fonts are under *options*.
